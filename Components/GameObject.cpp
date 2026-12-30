@@ -1,14 +1,15 @@
 #include "GameObject.h"
 #include "../Utilities/Render.h"
+#include <SDL3/SDL_rect.h>
 
 GameObject::GameObject() {
-    Position = vec2(0, 0);
-    Size = vec2(TILESIZE, TILESIZE);
-    SDL_FRect Destination;
+    WorldLocationRect = SDL_FRect {.x=0,.y=0,.w=TILESIZE,.h=TILESIZE};
 }
 
+GameObject::GameObject(SDL_FRect dest): WorldLocationRect(dest) { }
+
 SDL_FRect GameObject::GetDestinationRect(const SDL_FRect& viewport) {
-    return GetDestination(this->Position, this->Size, viewport);
+    return GetDestination(this->WorldLocationRect, viewport);
 }
 
 bool GameObject::IsVisible(const SDL_FRect& dest, const SDL_FRect& viewport, const float offset = VIEWPORT_OFFSET) {

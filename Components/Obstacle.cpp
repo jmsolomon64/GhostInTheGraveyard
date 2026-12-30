@@ -2,6 +2,9 @@
 #include "../Utilities/Render.h"
 #include <SDL3/SDL_rect.h>
 
+
+//TODO: Going to wait to continue this class until after I can create a tile map with the base class
+
 bool Obstacle::HasCollided(const Collider& collider) { return this->Collision.HasCollided(collider); }
 
 //TODO: Need to fix this
@@ -21,18 +24,22 @@ void Obstacle::SetColliderShape(const SDL_FRect shape) { this->Collision.Rectang
 
 #ifdef ObstacleTest
 #include <iostream>
+#include <string>
+#include "../Utilities/DebugOutput.h"
 
 int main() {
     Obstacle o;
-    std::cout << "Testing default constructor for GameObject\n";
+    StartTest("Default Constructor");
+    Print("o.Position", o.Position);
     assert(o.Position.x == 0);
     assert(o.Position.y == 0);
+    Print("o.Size", o.Size);
     assert(o.Size.x == TILESIZE);
     assert(o.Size.y == TILESIZE);
-    std::cout << "constructor for GameObject passed!\n";
+    EndTest("Default Constructor");
 
     //TODO: Collision test
-    std::cout << "Testing GetColliderDestRect\n";
+    StartTest("GetColliderDestRect");
     // In theory this collision is under the sprite to the right
     float w = TILESIZE - 5;
     float h = TILESIZE - 4;
@@ -41,16 +48,16 @@ int main() {
         .y = TILESIZE,
         .w = w, .h = h
     };
+    Print("collision", collision);
     o.SetColliderShape(collision);
     SDL_FRect dest = o.GetDestinationRect(VIEWPORT);
+    Print("dest", dest);
     SDL_FRect answer = o.GetColliderDestRect(VIEWPORT, dest);
-    std::cout << answer.x  << '\n';
+    Print("answer", answer);
     assert(answer.x - VIEWPORT_OFFSET == TILESIZE );
     assert(answer.y == TILESIZE - VIEWPORT_OFFSET);
     assert(answer.w == w);
     assert(answer.h == h);
-
-
     //TODO: Collision move test
 }
 
