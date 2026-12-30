@@ -13,6 +13,7 @@ using namespace glm;
 struct GameObject {
     GameObject();
     GameObject(SDL_FRect dest);
+    GameObject(SDL_FRect dest, SDL_FRect src, SDL_Texture* texture);
     /** @brief contains data on where to render the texture to on screen */
     SDL_FRect WorldLocationRect;
     /** @brief contains reference to texture for object, this object is not responsible for deleting texture from heap */

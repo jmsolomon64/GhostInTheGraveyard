@@ -1,10 +1,11 @@
 #include "Level.h"
+#include <SDL3/SDL_rect.h>
 #include <SDL3/SDL_render.h>
 #include <stdexcept>
 
 
 // ===== Constructors =====
-Level::Level(SDLState& state) : state(state) { }
+Level::Level(SDLState& state) : state(state) { this->currentRoom = 0; }
 Level::~Level() {
     for(auto texture : textures) {
         if(texture.second != nullptr) 
@@ -26,13 +27,26 @@ void Level::LoadTileMap(string& filepath) {
     this->rooms.push_back(map);
 }
 
+void Level::LoadRoomObjects() {
+    for(auto& room : this->rooms) 
+        room.LoadMapObjects();
+}
+
 // ====== Maintainance =====
 void Level::Update(float deltaTime) {
     throw std::runtime_error("Not implemented");
 }
 
-void Level::Draw(float deltaTime) {
-    
+void Level::Draw() {
+    SDL_FRect& viewport = this->state.MapViewport;
+    for(int layer = 0; layer < LevelLayers::LvlLayerCount; layer++) {
+        vector<GameObject*>& objs = this->rooms.at(this->currentRoom).GetObjects(layer);
+        for(auto o : objs) {
+            SDL_FRect dest = o->GetDestinationRect(viewport);
+            SDL_RenderTexture(this->state.Renderer, o->Texture, &o->SourceRect, &dest);
+        }
+    }
+    SDL_RenderPresent(this->state.Renderer);
 }
 
 // ===== Private Method Definitions =====

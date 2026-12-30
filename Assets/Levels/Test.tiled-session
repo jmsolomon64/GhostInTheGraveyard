@@ -1,0 +1,57 @@
+{
+    "activeFile": "/home/jacob/Repos/SDL/ProofOfConcept/GhostInTheGraveyard/Test.json",
+    "expandedProjectPaths": [
+        "."
+    ],
+    "file.lastUsedOpenFilter": "All Files (*)",
+    "fileStates": {
+        "": {
+            "scaleInDock": 1
+        },
+        "/home/jacob/Repos/SDL/ProofOfConcept/GhostInTheGraveyard/Test.json": {
+            "scale": 1,
+            "selectedLayer": 1,
+            "viewCenter": {
+                "x": 508,
+                "y": 387.5
+            }
+        },
+        "/home/jacob/Repos/SDL/ProofOfConcept/GhostInTheGraveyard/Test.json#Grass": {
+            "scaleInDock": 1
+        },
+        "/home/jacob/Repos/SDL/ProofOfConcept/GhostInTheGraveyard/Test.json#Props": {
+            "scaleInDock": 1
+        },
+        "Test.json": {
+            "scale": 0.12171874999999999,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 1084.467265725289,
+                "y": -250.57766367137378
+            }
+        },
+        "Test.json#Grass": {
+            "scaleInDock": 1
+        },
+        "Test.json#Props": {
+            "scaleInDock": 1
+        }
+    },
+    "last.exportedFilePath": "/home/jacob/Repos/SDL/ProofOfConcept/GhostInTheGraveyard/Assets/Levels",
+    "last.imagePath": "/home/jacob/Repos/SDL/ProofOfConcept/GhostInTheGraveyard/Assets/ThirdParty_",
+    "last.worldFilePath": "/home/jacob/Downloads",
+    "loadedWorlds": [
+        "/home/jacob/Downloads/Test.world"
+    ],
+    "map.lastUsedExportFilter": "All Files (*)",
+    "map.lastUsedFormat": "tmx",
+    "openFiles": [
+        "/home/jacob/Repos/SDL/ProofOfConcept/GhostInTheGraveyard/Test.json"
+    ],
+    "project": "Test.tiled-project",
+    "recentFiles": [
+        "/home/jacob/Repos/SDL/ProofOfConcept/GhostInTheGraveyard/Test.json",
+        "Test.json"
+    ],
+    "tileset.embedInMap": true
+}

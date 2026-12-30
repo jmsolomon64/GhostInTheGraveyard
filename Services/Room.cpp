@@ -1,31 +1,50 @@
 #include "Room.h"
-#include <SDL3/SDL_rect.h>
 
+// ===== Constructors =====
 Room::Room(TileMap tilemap) : tileMap(tilemap) { }
 
+Room::~Room() {
+    for(auto layer : this->roomObjects) {
+        for(auto obj : layer) {
+            if(obj != nullptr) delete obj;
+        }
+    }
+}
+
+// ===== Initialization ======
 void Room::LoadMapObjects() {
     for(int layer = LevelLayers::LvlBackground; layer < this->tileMap.layers.size(); layer++) {
         TileLayer& data = this->tileMap.layers.at(layer);
         int row = 0;
         int col = 0;
+        Print("layer", layer);
         for(int id : data.data) {
             if(col % data.width == 0 && col != 0) row++;
-
-            TileSet& set = this->tileMap.GetTilesetForId(id);
-            SDL_FRect dest = this->GetDestinationRect(id, col, row, set);
-            SDL_FRect src = set.CreateSourceRect(id);
-
+            if(id > 0) {
+                GameObject* o = this->CreateMapObject(id, col, row, data);
+                this->roomObjects.at(layer).push_back(o);
+            }
             col++;
         } 
-        //Single layer is array of IDs leading back to spot in tileset
-        //There are multiple tilesets that could be used in a single array
-        //which one is used is determined by tile set's firstgid property
     }
 }
 
-SDL_FRect Room::GetDestinationRect(int id, int col, int row, TileLayer& layer) {
+//===== Maintenance =====
+vector<GameObject*>& Room::GetObjects(int layer) { return this->roomObjects.at(layer); }
+
+// ===== Private Methods =====
+GameObject* Room::CreateMapObject(int id, int col, int row, TileLayer& layer) {
+    TileSet& set = this->tileMap.GetTilesetForId(id);
+    SDL_FRect dest = this->GetDestinationRect(id, col, row, layer, set);
+    SDL_FRect src = set.CreateSourceRect(id);
+    Print("dest", dest);
+    return new GameObject(dest, src, set.getTexture());
+}
+
+SDL_FRect Room::GetDestinationRect(int id, int col, int row, TileLayer& layer, TileSet& set) {
     return SDL_FRect {
-        .x = static_cast<float>(col % layer.width * layer.height),
-        .y = static_cast<float>() 
+        .x = col % layer.width * TILESIZE,
+        .y = row * TILESIZE,
+        .w = TILESIZE, .h = TILESIZE 
     };
 }

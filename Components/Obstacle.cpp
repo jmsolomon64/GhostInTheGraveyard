@@ -9,15 +9,7 @@ bool Obstacle::HasCollided(const Collider& collider) { return this->Collision.Ha
 
 //TODO: Need to fix this
 SDL_FRect Obstacle::GetColliderDestRect(const SDL_FRect& viewport, const SDL_FRect& dest) {
-    vec2 position(
-        dest.x + this->Collision.Rectangle.x,
-        dest.y + this->Collision.Rectangle.y
-    );
-    vec2 size(
-        this->Collision.Rectangle.w,
-        this->Collision.Rectangle.h
-    );
-    return GetDestination(position, size, viewport);
+    return GetDestination(dest, viewport);
 }
 
 void Obstacle::SetColliderShape(const SDL_FRect shape) { this->Collision.Rectangle = shape; }

@@ -27,7 +27,8 @@ class Level {
     //vector<SpriteSheet> sprites;
     /** @brief Contains state of SDL application */
     SDLState& state;
-
+    /** @brief index of current room */
+    int currentRoom;
     /**
      * @brief Loads png texture file and sends the pointer to this->textures and to the tile set passed in
      * @param ts tile set to have texture loaded for
@@ -53,19 +54,13 @@ class Level {
          * @param filePath json file containing TileMap data
          */
         virtual void LoadTileMap(string& filePath);
-        /**
-         * @brief Create a sprite sheet from json file 
-         * @param filePath json file containing SpriteSheet data
-         */
-        //virtual void LoadSpriteSheet(string& filePath);
+        /** @brief Loads all data for each room into memory */
+        virtual void LoadRoomObjects();
         /**
          * @brief Updates every level object 
          * @param deltaTime time that has elapsed since last frame
          */
         virtual void Update(float deltaTime);
-        /**
-         * @brief Draws every level object
-         * @param deltaTime time that has elapsed since last frame
-         */
-        virtual void Draw(float deltaTime);
+        /** @brief Draws every level object */
+        virtual void Draw();
 };

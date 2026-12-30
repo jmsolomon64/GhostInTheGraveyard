@@ -8,6 +8,9 @@ GameObject::GameObject() {
 
 GameObject::GameObject(SDL_FRect dest): WorldLocationRect(dest) { }
 
+GameObject::GameObject(SDL_FRect dest, SDL_FRect src, SDL_Texture* texture) 
+    : WorldLocationRect(dest), SourceRect(src), Texture(texture) { }
+
 SDL_FRect GameObject::GetDestinationRect(const SDL_FRect& viewport) {
     return GetDestination(this->WorldLocationRect, viewport);
 }

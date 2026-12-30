@@ -20,9 +20,23 @@ static void Print(const std::string& header, const SDL_FRect& rect) {
     std::cout << rect.w << ", Height: " << rect.h << '\n';
 }
 
-static void Print(const std::string& header, const glm::vec2 vec) {
+static void Print(const std::string& header, const glm::vec2& vec) {
     Header(header);
     std::cout << '(' << vec.x << ", " << vec.y << ")\n";
+}
+
+static void Print(const std::string& header, const int x, const int y) {
+    Print(header, glm::vec2(x,y));
+}
+
+static void Print(const std::string& header, const std::string& content) {
+    Header(header);
+    std::cout << content << '\n';
+}
+
+static void Print(const std::string& header, const int val) {
+    Header(header);
+    std::cout << val << '\n';
 }
 
 static void StartTest(const std::string& testName) {

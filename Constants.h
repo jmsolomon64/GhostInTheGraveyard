@@ -1,8 +1,13 @@
 #pragma once
 #include <SDL3/SDL_rect.h>
 
-const static int TILESIZE = 32;
+const static float TILESIZE = 32;
 const static float VIEWPORT_OFFSET = TILESIZE * 10;
+
+static int WINDOW_WIDTH = 800;
+static int WINDOW_HEIGHT = 600;
+static int LOG_WIDTH = WINDOW_WIDTH;
+static int LOG_HEIGHT = WINDOW_HEIGHT;
 
 const static SDL_FRect VIEWPORT = SDL_FRect {
     .x = 10, .y = 20, 
@@ -10,6 +15,7 @@ const static SDL_FRect VIEWPORT = SDL_FRect {
     .h = TILESIZE * 10
 };
 
+/** @brief This is subject to change */
 enum GameState {
     INIT,
     MAIN_MENU,
