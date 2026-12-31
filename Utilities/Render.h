@@ -4,7 +4,7 @@
 
 using namespace glm;
 
-static SDL_FRect GetDestination(const SDL_FRect rect, const SDL_FRect& viewport) {
+static SDL_FRect GetDestination(const SDL_FRect& rect, const SDL_FRect& viewport) {
     return SDL_FRect {
         .x = rect.x - viewport.x,
         .y = rect.y - viewport.y,

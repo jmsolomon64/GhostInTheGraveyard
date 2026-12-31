@@ -7,6 +7,7 @@ obstacleOut := ./Obstacle
 obstacle := ./Components/Obstacle.cpp
 level := ./Services/Level.cpp
 room := ./Services/Room.cpp
+controller := ./Input/Controller.cpp
 sdl3 := -lSDL3 -lSDL3_image
 
 GameObject:
@@ -22,7 +23,7 @@ Obstacle:
 	$(obstacleOut)
 
 Game:
-	g++ -o $(gameOut) main.cpp $(room) $(level) $(obstacle) $(gameObj) $(collider) $(sdl3)
+	g++ -o $(gameOut) main.cpp $(controller) $(room) $(level) $(obstacle) $(gameObj) $(collider) $(sdl3)
 	$(gameOut)
 
 clean:

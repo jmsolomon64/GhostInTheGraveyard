@@ -6,8 +6,8 @@ const static float VIEWPORT_OFFSET = TILESIZE * 10;
 
 static int WINDOW_WIDTH = 800;
 static int WINDOW_HEIGHT = 600;
-static int LOG_WIDTH = WINDOW_WIDTH;
-static int LOG_HEIGHT = WINDOW_HEIGHT;
+static int LOG_WIDTH = 640;
+static int LOG_HEIGHT = 320;
 
 const static SDL_FRect VIEWPORT = SDL_FRect {
     .x = 10, .y = 20, 

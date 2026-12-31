@@ -1,9 +1,12 @@
 #pragma once
+#include "Utilities/DebugOutput.h"
 #include <SDL3/SDL_init.h>
 #include <SDL3/SDL_messagebox.h>
 #include <SDL3/SDL_rect.h>
 #include <SDL3/SDL_render.h>
 #include <SDL3/SDL_video.h>
+#include <glm/ext/vector_float2.hpp>
+#include <glm/vec2.hpp>
 #include <stdexcept>
 
 struct SDLState {
@@ -36,6 +39,23 @@ struct SDLState {
         // This will retain aspect ratio regardless of what size window is
         SDL_SetRenderLogicalPresentation(this->Renderer, this->LogW, this->LogH, SDL_LOGICAL_PRESENTATION_LETTERBOX);
         this->InitializeViewPort();
+
+        Print("SDLState", "Constructed");
+    }
+    /** @brief Gets vec2 representing top left corner of viewport */
+    glm::vec2 GetViewportPosition() {
+        return glm::vec2(
+            this->MapViewport.x,
+            this->MapViewport.y
+        );
+    }
+    /**
+     * @brief Moves top left corner of viewport to given position
+     * @param position where the top left corner of the viewport should be
+     */
+    void UpdateViewportPosition(glm::vec2& position) {
+        this->MapViewport.x = position.x;
+        this->MapViewport.y = position.y;
     }
 
     private:

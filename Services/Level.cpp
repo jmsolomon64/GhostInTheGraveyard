@@ -3,6 +3,7 @@
 #include <SDL3/SDL_render.h>
 #include <stdexcept>
 
+static SDL_FRect Test;
 
 // ===== Constructors =====
 Level::Level(SDLState& state) : state(state) { this->currentRoom = 0; }
@@ -30,6 +31,8 @@ void Level::LoadTileMap(string& filepath) {
 void Level::LoadRoomObjects() {
     for(auto& room : this->rooms) 
         room.LoadMapObjects();
+
+    Test = this->rooms.front().GetObjects(0).front()->WorldLocationRect;
 }
 
 // ====== Maintainance =====
@@ -38,12 +41,20 @@ void Level::Update(float deltaTime) {
 }
 
 void Level::Draw() {
-    SDL_FRect& viewport = this->state.MapViewport;
     for(int layer = 0; layer < LevelLayers::LvlLayerCount; layer++) {
         vector<GameObject*>& objs = this->rooms.at(this->currentRoom).GetObjects(layer);
+        int i = 0;
         for(auto o : objs) {
-            SDL_FRect dest = o->GetDestinationRect(viewport);
+            SDL_FRect dest = o->GetDestinationRect(this->state.MapViewport);
+            if(layer == 0 && i == 0) {
+                if (dest.x != Test.x || dest.y != Test.y) {
+                    Print("dest", dest);
+                    Print("Test", Test);
+                }
+            }
+
             SDL_RenderTexture(this->state.Renderer, o->Texture, &o->SourceRect, &dest);
+            i++;
         }
     }
     SDL_RenderPresent(this->state.Renderer);
